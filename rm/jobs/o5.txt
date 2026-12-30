@@ -1,0 +1,12 @@
+office.py task=mail map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=mail map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=mail map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=mail map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=mail map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=mail map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200
+office.py task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0. ann=1 afl=0.1 it=200

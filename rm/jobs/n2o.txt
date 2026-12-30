@@ -1,0 +1,72 @@
+task=abcd map=2 mode=rm ent=0.173 it=500 conf=0.9
+task=abcd map=3 mode=rm ent=0.173 it=500 conf=0.9
+task=abcd map=4 mode=rm ent=0.173 it=500 conf=0.9
+task=abcd map=5 mode=rm ent=0.173 it=500 conf=0.9
+task=abcd map=6 mode=rm ent=0.173 it=500 conf=0.9
+task=abcd map=7 mode=rm ent=0.173 it=500 conf=0.9
+task=mail map=2 mode=rm ent=0.173 it=500 conf=0.9
+task=mail map=3 mode=rm ent=0.173 it=500 conf=0.9
+task=mail map=4 mode=rm ent=0.173 it=500 conf=0.9
+task=mail map=5 mode=rm ent=0.173 it=500 conf=0.9
+task=mail map=6 mode=rm ent=0.173 it=500 conf=0.9
+task=mail map=7 mode=rm ent=0.173 it=500 conf=0.9
+task=abcd map=2 mode=rm ent=0.173 it=500 conf=0.8
+task=abcd map=3 mode=rm ent=0.173 it=500 conf=0.8
+task=abcd map=4 mode=rm ent=0.173 it=500 conf=0.8
+task=abcd map=5 mode=rm ent=0.173 it=500 conf=0.8
+task=abcd map=6 mode=rm ent=0.173 it=500 conf=0.8
+task=abcd map=7 mode=rm ent=0.173 it=500 conf=0.8
+task=mail map=2 mode=rm ent=0.173 it=500 conf=0.8
+task=mail map=3 mode=rm ent=0.173 it=500 conf=0.8
+task=mail map=4 mode=rm ent=0.173 it=500 conf=0.8
+task=mail map=5 mode=rm ent=0.173 it=500 conf=0.8
+task=mail map=6 mode=rm ent=0.173 it=500 conf=0.8
+task=mail map=7 mode=rm ent=0.173 it=500 conf=0.8
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=mail map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=mail map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=mail map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=mail map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=mail map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=mail map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=mail map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=mail map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=mail map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=mail map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=mail map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=mail map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=mail map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=mail map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=mail map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=mail map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=mail map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=mail map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.9 est=1
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=mail map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=mail map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=mail map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=mail map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=mail map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1
+task=mail map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 ann=1 afl=0.1 it=200 bon=0.03 conf=0.8 est=1

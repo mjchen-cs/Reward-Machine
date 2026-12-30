@@ -1,0 +1,4 @@
+task=mail map=0 mode=rm ent=0.173 it=200 conf=0.8 nzc=1
+task=mail map=0 mode=rm ent=0.173 it=200 conf=0.8 T=250
+task=mail map=0 mode=rm ent=0.173 it=200 conf=0.8 T=250 bterm=1
+task=mail map=0 mode=rm ent=0.173 it=200 conf=0.8 nzc=1 T=250 bterm=1

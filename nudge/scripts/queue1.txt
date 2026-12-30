@@ -1,0 +1,39 @@
+scripts/run1.sh ppo getout getout none 1
+scripts/run1.sh ppo loot loot none 1
+scripts/run1.sh ppo threefish threefish none 1
+scripts/run1.sh ppo getout getout none 2
+scripts/run1.sh ppo loot loot none 2
+scripts/run1.sh ppo threefish threefish none 2
+scripts/run1.sh ppo getout getout none 3
+scripts/run1.sh ppo loot loot none 3
+scripts/run1.sh ppo threefish threefish none 3
+scripts/run1.sh ppo getout getout none 4
+scripts/run1.sh ppo loot loot none 4
+scripts/run1.sh ppo threefish threefish none 4
+scripts/run1.sh ppo getout getout none 5
+scripts/run1.sh ppo loot loot none 5
+scripts/run1.sh ppo threefish threefish none 5
+scripts/runc.sh threefish threefish sets 3e-4 0 0
+scripts/runc.sh threefish threefish sets 3e-4 1 0
+scripts/runc.sh threefish threefish sets 1e-3 0 0
+scripts/runc.sh threefish threefish sets 1e-3 1 0
+scripts/runc.sh threefish threefish mlp 3e-4 0 0
+scripts/runc.sh threefish threefish mlp 3e-4 1 0
+scripts/runc.sh threefish threefish mlp 1e-3 0 0
+scripts/runc.sh threefish threefish mlp 1e-3 1 0
+scripts/runc.sh loot loot sets 3e-4 0 0
+scripts/runc.sh loot loot sets 3e-4 1 0
+scripts/runc.sh loot loot sets 1e-3 0 0
+scripts/runc.sh loot loot sets 1e-3 1 0
+scripts/runc.sh loot loot mlp 3e-4 0 0
+scripts/runc.sh loot loot mlp 3e-4 1 0
+scripts/runc.sh loot loot mlp 1e-3 0 0
+scripts/runc.sh loot loot mlp 1e-3 1 0
+scripts/runc.sh getout getout sets 3e-4 0 0
+scripts/runc.sh getout getout sets 3e-4 1 0
+scripts/runc.sh getout getout sets 1e-3 0 0
+scripts/runc.sh getout getout sets 1e-3 1 0
+scripts/runc.sh getout getout mlp 3e-4 0 0
+scripts/runc.sh getout getout mlp 3e-4 1 0
+scripts/runc.sh getout getout mlp 1e-3 0 0
+scripts/runc.sh getout getout mlp 1e-3 1 0

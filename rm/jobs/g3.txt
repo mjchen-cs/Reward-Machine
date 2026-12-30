@@ -1,0 +1,9 @@
+geo3.py task=0 frames=2.5e6 seed=1 pkl=rm_labw20_1 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32
+geo3.py task=0 frames=2.5e6 seed=2 pkl=rm_labw20_2 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32
+geo3.py task=0 frames=2.5e6 seed=3 pkl=rm_labw20_3 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32
+geo3.py task=3 frames=1e7 seed=1 pkl=rm_labw20_1 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32
+geo3.py task=3 frames=1e7 seed=2 pkl=rm_labw20_2 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32
+geo3.py task=3 frames=1e7 seed=3 pkl=rm_labw20_3 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32
+geo3.py task=1 frames=4e6 seed=1 pkl=rm_labw20_1 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32
+geo3.py task=1 frames=4e6 seed=2 pkl=rm_labw20_2 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32
+geo3.py task=1 frames=4e6 seed=3 pkl=rm_labw20_3 rew=learned lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32

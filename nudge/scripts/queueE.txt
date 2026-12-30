@@ -1,0 +1,15 @@
+scripts/rune.sh getout getoutplus 1
+scripts/rune.sh loot lootcolor 1
+scripts/rune.sh getout getoutplus 2
+scripts/rune.sh loot lootcolor 2
+scripts/rune.sh getout getoutplus 3
+scripts/rune.sh loot lootcolor 3
+scripts/rune.sh getout getoutplus 4
+scripts/rune.sh loot lootcolor 4
+scripts/rune.sh getout getoutplus 5
+scripts/rune.sh loot lootcolor 5
+scripts/runzl.sh 1
+scripts/runzl.sh 2
+scripts/runzl.sh 3
+scripts/runzl.sh 4
+scripts/runzl.sh 5

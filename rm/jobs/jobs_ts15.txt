@@ -1,0 +1,4 @@
+env=TS15 mode=rnn seed=5
+env=TS15 mode=rnn seed=6
+env=TS15 mode=rnn seed=7
+env=TS15 mode=rnn seed=8

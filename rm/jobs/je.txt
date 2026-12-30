@@ -1,0 +1,15 @@
+task=2 rew=learned pkl=rm_labw20_1 frames=15e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=1 zr=1
+task=3 rew=learned pkl=rm_labw20_1 frames=10e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=1 zr=1
+task=0 rew=learned pkl=rm_labw20_1 frames=2.5e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=1 zr=1
+task=1 rew=learned pkl=rm_labw20_1 frames=4e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=1 zr=1
+task=2 rew=learned pkl=rm_labw20_1 frames=15e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=1 zr=0
+task=2 rew=learned pkl=rm_labw20_2 frames=15e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=2 zr=1
+task=3 rew=learned pkl=rm_labw20_2 frames=10e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=2 zr=1
+task=0 rew=learned pkl=rm_labw20_2 frames=2.5e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=2 zr=1
+task=1 rew=learned pkl=rm_labw20_2 frames=4e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=2 zr=1
+task=2 rew=learned pkl=rm_labw20_2 frames=15e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=2 zr=0
+task=2 rew=learned pkl=rm_labw20_3 frames=15e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=3 zr=1
+task=3 rew=learned pkl=rm_labw20_3 frames=10e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=3 zr=1
+task=0 rew=learned pkl=rm_labw20_3 frames=2.5e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=3 zr=1
+task=1 rew=learned pkl=rm_labw20_3 frames=4e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=3 zr=1
+task=2 rew=learned pkl=rm_labw20_3 frames=15e6 lr=1e-3 nm=16 bon=0.3 ent=0.01 T=32 seed=3 zr=0

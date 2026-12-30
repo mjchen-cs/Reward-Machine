@@ -1,0 +1,48 @@
+task=abcd map=2 mode=rm ent=0.173 it=200 seq=abcd
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcd hl=4
+task=abcd map=3 mode=rm ent=0.173 it=200 seq=abcd
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcd hl=4
+task=abcd map=4 mode=rm ent=0.173 it=200 seq=abcd
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcd hl=4
+task=abcd map=5 mode=rm ent=0.173 it=200 seq=abcd
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcd hl=4
+task=abcd map=6 mode=rm ent=0.173 it=200 seq=abcd
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcd hl=4
+task=abcd map=7 mode=rm ent=0.173 it=200 seq=abcd
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcd hl=4
+task=abcd map=2 mode=rm ent=0.173 it=200 seq=abcdab
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=4
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=6
+task=abcd map=3 mode=rm ent=0.173 it=200 seq=abcdab
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=4
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=6
+task=abcd map=4 mode=rm ent=0.173 it=200 seq=abcdab
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=4
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=6
+task=abcd map=5 mode=rm ent=0.173 it=200 seq=abcdab
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=4
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=6
+task=abcd map=6 mode=rm ent=0.173 it=200 seq=abcdab
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=4
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=6
+task=abcd map=7 mode=rm ent=0.173 it=200 seq=abcdab
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=4
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdab hl=6
+task=abcd map=2 mode=rm ent=0.173 it=200 seq=abcdabcd
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=4
+task=abcd map=2 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=8
+task=abcd map=3 mode=rm ent=0.173 it=200 seq=abcdabcd
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=4
+task=abcd map=3 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=8
+task=abcd map=4 mode=rm ent=0.173 it=200 seq=abcdabcd
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=4
+task=abcd map=4 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=8
+task=abcd map=5 mode=rm ent=0.173 it=200 seq=abcdabcd
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=4
+task=abcd map=5 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=8
+task=abcd map=6 mode=rm ent=0.173 it=200 seq=abcdabcd
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=4
+task=abcd map=6 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=8
+task=abcd map=7 mode=rm ent=0.173 it=200 seq=abcdabcd
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=4
+task=abcd map=7 mode=hist ent=0.01 lr=1e-3 mb=2048 ep=4 L=1 bon=0.03 ann=1 afl=0.1 it=200 seq=abcdabcd hl=8

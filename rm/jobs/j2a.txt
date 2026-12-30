@@ -1,0 +1,6 @@
+office.py task=mail map=0 mode=lstm it=100
+office.py task=mail map=0 mode=lstm full=1 ent=0.01 it=100
+office.py task=mail map=0 mode=lstm full=1 ent=0.01 bon=0.1 it=100
+office.py task=abcd map=0 mode=lstm full=1 ent=0.01 bon=0.1 it=100
+office.py task=abcd map=0 mode=rm it=100
+office.py task=abcd map=0 mode=lstm it=100

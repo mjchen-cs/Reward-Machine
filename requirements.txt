@@ -1,0 +1,11 @@
+# Reward-machine re-examinations and channel experiments (rm/, analysis/); versions we used, Python 3.12
+jax==0.7.2          # use jax[cuda12] for rm/gpu/
+jaxlib==0.7.2
+optax==0.2.9
+numpy
+scipy
+matplotlib
+# NUDGE re-examination (nudge/), separate environment, Python 3.13 (3.10-3.13 should work)
+# torch==2.16.0 gym==0.26.2 gym3==0.3.3 gymnasium ale-py ocatari==2.2.1 "numpy<2" lark lark-parser
+# pygame scikit-image termcolor scipy matplotlib seaborn pandas tqdm rtpt tensorboard opencv-python-headless
+# procgen (built from third_party/NUDGE) needs Qt5 and cmake: apt-get install qtbase5-dev cmake build-essential

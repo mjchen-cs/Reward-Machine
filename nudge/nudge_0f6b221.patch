@@ -1,0 +1,346 @@
+diff --git a/src/agents/utils_getout.py b/src/agents/utils_getout.py
+index 4dd2a36..e1c7b50 100644
+--- a/src/agents/utils_getout.py
++++ b/src/agents/utils_getout.py
+@@ -113,6 +113,8 @@ def extract_neural_state_getout(getout, args):
+     model_input = collate([model_input])
+     state = model_input['state']
+     state = torch.cat([state['base'], state['entities']], dim=1)
++    if state.shape[1] > 60:  # re-examination: GetOut+ has more entities; keep the first 6 (pre-registered)
++        state = state[:, :60]
+     return state
+ 
+ 
+diff --git a/src/environments/getout/n4_wrapper.py b/src/environments/getout/n4_wrapper.py
+new file mode 100644
+index 0000000..4fcc009
+--- /dev/null
++++ b/src/environments/getout/n4_wrapper.py
+@@ -0,0 +1,25 @@
++# Minimal gym-style wrapper added for the re-examination (the original wrapper is not in the repository).
++import random
++from environments.getout.getout.getout.helpers import create_getout_instance
++
++
++class GetoutEnv:
++    def __init__(self, plus=False, generator_args=None, seed=None):
++        self.plus = plus
++        self.generator_args = generator_args or {}
++        self.rng = random.Random(seed)
++        self.game = None
++
++    def reset(self):
++        self.game = create_getout_instance(enemies=self.plus, seed=None,
++                                           generator_args=self.generator_args, render=False)
++        return self.game
++
++    def step(self, action):
++        if hasattr(action, 'item'):
++            action = int(action.item())
++        r = self.game.step(action)
++        return self.game, float(r or 0.0), bool(self.game.level.terminated), False, {}
++
++    def close(self):
++        pass
+diff --git a/src/n4_ctrl.py b/src/n4_ctrl.py
+new file mode 100644
+index 0000000..020e5d7
+--- /dev/null
++++ b/src/n4_ctrl.py
+@@ -0,0 +1,202 @@
++# Simple structure-free control for the NUDGE re-examination.
++# PPO on the same object table the logic agent receives (object types + coordinates only;
++# the derived got_key column of Loot is removed). No rules, no predicates.
++import argparse, os, json, math, random, time
++import numpy as np, torch, torch.nn as nn
++from torch.distributions import Categorical
++from environments.procgen.procgen import ProcgenGym3Env
++from agents.utils_getout import extract_logic_state_getout, action_map_getout
++from agents.utils_threefish import extract_logic_state_threefish, action_map_threefish
++from agents.utils_loot import extract_logic_state_loot, action_map_loot
++from agents.utils_getout import extract_neural_state_getout
++from agents.utils_threefish import extract_neural_state_threefish
++from agents.utils_loot import extract_neural_state_loot
++OPT = dict(inp='table', havekey=0)  # ablation switches (defaults = main control)
++from utils import env_step, initialize_game, make_deterministic
++
++NACT = dict(getout=3, threefish=5, loot=5)
++MAX_EP = 500
++
++
++def obs_table(state, args):
++    a = argparse.Namespace(**vars(args)); a.alg = 'logic'
++    if OPT['inp'] == 'neural':  # ablation: the baseline's own input vector, as a single row
++        a.alg = 'ppo'
++        f = {'getout': extract_neural_state_getout, 'threefish': extract_neural_state_threefish, 'loot': extract_neural_state_loot}[args.m]
++        return torch.as_tensor(f(state, a)).float().reshape(1, -1)
++    if args.m == 'getout':
++        t = torch.as_tensor(extract_logic_state_getout(state, a)).float().reshape(-1, 6)
++        if OPT['havekey']:  # ablation: add the have_key bit (key row empty) to every row
++            hk = float(t[1].abs().sum() == 0)
++            t = torch.cat([t, torch.full((t.shape[0], 1), hk) * (t.abs().sum(1, keepdim=True) > 0)], 1)
++    elif args.m == 'threefish':
++        t = extract_logic_state_threefish(state, a).float().reshape(3, -1)
++    else:
++        t = extract_logic_state_loot(state, a).float().reshape(5, -1)
++        if not OPT['havekey']:
++            t = torch.cat([t[:, :-3], t[:, -2:]], 1)  # drop got_key
++    return t
++
++
++class Sets(nn.Module):
++    def __init__(self, f, n_out, h=64):
++        super().__init__()
++        self.phi = nn.Sequential(nn.Linear(f, h), nn.Tanh(), nn.Linear(h, h), nn.Tanh())
++        self.rho = nn.Sequential(nn.Linear(2 * h, 256), nn.Tanh(), nn.Linear(256, n_out))
++
++    def forward(self, x):  # x: B,N,F
++        z = self.phi(x)
++        mask = (x.abs().sum(-1, keepdim=True) > 0).float()
++        mean = (z * mask).sum(1) / mask.sum(1).clamp(min=1)
++        mx = (z * mask - 1e4 * (1 - mask)).max(1).values
++        mx = torch.where(mask.sum(1) > 0, mx, torch.zeros_like(mx))
++        return self.rho(torch.cat([mean, mx], -1))
++
++
++class MLP(nn.Module):
++    def __init__(self, n, f, n_out):
++        super().__init__(); self.n = n; self.f = f
++        self.net = nn.Sequential(nn.Linear(n * f, 256), nn.Tanh(), nn.Linear(256, 256), nn.Tanh(), nn.Linear(256, n_out))
++
++    def forward(self, x):
++        x = x[:, :self.n]  # keep the first n objects (fixed slots)
++        if x.shape[1] < self.n:
++            x = torch.cat([x, torch.zeros(x.shape[0], self.n - x.shape[1], x.shape[2])], 1)
++        return self.net(x.reshape(x.shape[0], -1))
++
++
++class RunNorm:
++    def __init__(self, f):
++        self.n = 1e-4; self.mu = torch.zeros(f); self.var = torch.ones(f)
++
++    def update(self, x):  # x: M,F (non-empty object rows)
++        if len(x) == 0: return
++        bm, bv, bn = x.mean(0), x.var(0, unbiased=False), len(x)
++        d = bm - self.mu; tot = self.n + bn
++        self.mu = self.mu + d * bn / tot
++        self.var = (self.var * self.n + bv * bn + d ** 2 * self.n * bn / tot) / tot
++        self.n = tot
++
++    def __call__(self, x):
++        mask = (x.abs().sum(-1, keepdim=True) > 0).float()
++        return (x - self.mu) / torch.sqrt(self.var + 1e-8) * mask
++
++    def state(self):
++        return dict(n=self.n, mu=self.mu, var=self.var)
++
++
++def make_env(m, env_name, seed):
++    if m == 'getout':
++        from environments.getout.n4_wrapper import GetoutEnv
++        return GetoutEnv(plus=(env_name == 'getoutplus'), generator_args={"spawn_all_entities": False}, seed=seed)
++    return ProcgenGym3Env(num=1, env_name=env_name, render_mode=None)
++
++
++def build(cfg, m, f, n_obj):
++    na = NACT[m]
++    if cfg['net'] == 'sets':
++        return Sets(f, na), Sets(f, 1)
++    return MLP(n_obj, f, na), MLP(n_obj, f, 1)
++
++
++def train(cfg, m, env_name, seed, steps, log_path, save_path):
++    make_deterministic(seed); torch.set_num_threads(1)
++    args = argparse.Namespace(m=m, env=env_name, alg='ppo', rules=None, seed=seed)
++    env = make_env(m, env_name, seed)
++    state = initialize_game(env, args); x = obs_table(state, args)
++    n_obj, f = x.shape
++    pi, vf = build(cfg, m, f, n_obj)
++    norm = RunNorm(f)
++    opt = torch.optim.Adam(list(pi.parameters()) + list(vf.parameters()), lr=cfg['lr'], eps=1e-5)
++    T = 2048; mb = 256; ep_ret = 0.0; ep_len = 0; ep_i = 0; t = 0
++    logf = open(log_path, 'w')
++    while t < steps:
++        X, A, LP, R, D, V = [], [], [], [], [], []
++        for _ in range(T):
++            nz = x[x.abs().sum(-1) > 0]; norm.update(nz)
++            xn = norm(x).unsqueeze(0)
++            with torch.no_grad():
++                logits = pi(xn); v = vf(xn).squeeze()
++            dist = Categorical(logits=logits)
++            eps = max(math.exp(-ep_i / 500), 0.02) if cfg['eps'] else 0.0
++            a = dist.sample() if random.random() >= eps else torch.randint(NACT[m], (1,))
++            lp = dist.log_prob(a)
++            act = {'getout': action_map_getout, 'threefish': action_map_threefish, 'loot': action_map_loot}[m](int(a.item()), args)
++            reward, state, done = env_step(act, env, args)
++            reward = float(np.asarray(reward).reshape(-1)[0]); done = bool(np.asarray(done).reshape(-1)[0])
++            ep_ret += reward; ep_len += 1; t += 1
++            trunc = ep_len >= MAX_EP
++            X.append(x.clone()); A.append(a); LP.append(lp); R.append(reward); D.append(float(done or trunc)); V.append(v)
++            if done or trunc:
++                logf.write('%d %.4f\n' % (t, ep_ret)); ep_ret = 0.0; ep_len = 0; ep_i += 1
++                if m == 'getout' or trunc:
++                    state = initialize_game(env, args) if m == 'getout' else state
++            x = obs_table(state, args)
++        # GAE (truncation treated as termination, as in the baseline code)
++        with torch.no_grad():
++            lastv = vf(norm(x).unsqueeze(0)).squeeze()
++        Vt = torch.stack(V); Rt = torch.tensor(R); Dt = torch.tensor(D)
++        adv = torch.zeros(T); g = 0.0
++        for i in reversed(range(T)):
++            nv = lastv if i == T - 1 else Vt[i + 1]
++            delta = Rt[i] + 0.99 * nv * (1 - Dt[i]) - Vt[i]
++            g = delta + 0.99 * 0.95 * (1 - Dt[i]) * g; adv[i] = g
++        ret = adv + Vt
++        Xb = norm(torch.stack(X)); Ab = torch.cat(A); LPb = torch.cat(LP).detach()
++        for _ in range(10):
++            idx = torch.randperm(T)
++            for s in range(0, T, mb):
++                j = idx[s:s + mb]
++                d = Categorical(logits=pi(Xb[j])); nlp = d.log_prob(Ab[j])
++                ad = adv[j]; ad = (ad - ad.mean()) / (ad.std() + 1e-8)
++                ratio = torch.exp(nlp - LPb[j])
++                pl = -torch.min(ratio * ad, torch.clamp(ratio, 0.8, 1.2) * ad).mean()
++                vl = ((vf(Xb[j]).squeeze(-1) - ret[j]) ** 2).mean()
++                loss = pl + 0.5 * vl - cfg['ent'] * d.entropy().mean()
++                opt.zero_grad(); loss.backward()
++                nn.utils.clip_grad_norm_(list(pi.parameters()) + list(vf.parameters()), 0.5); opt.step()
++        logf.flush()
++    logf.close()
++    torch.save(dict(pi=pi.state_dict(), vf=vf.state_dict(), norm=norm.state(), cfg=cfg, n_obj=n_obj, f=f, opt=dict(OPT)), save_path)
++
++
++def evaluate(model_path, m, env_name, episodes, seed):
++    make_deterministic(seed); torch.set_num_threads(1)
++    ck = torch.load(model_path, map_location='cpu', weights_only=False)
++    OPT.update(ck.get('opt', {}))
++    args = argparse.Namespace(m=m, env=env_name, alg='ppo', rules=None, seed=seed)
++    env = make_env(m, env_name, seed)
++    pi, _ = build(ck['cfg'], m, ck['f'], ck['n_obj']); pi.load_state_dict(ck['pi'])
++    norm = RunNorm(ck['f']); norm.n = ck['norm']['n']; norm.mu = ck['norm']['mu']; norm.var = ck['norm']['var']
++    rets = []
++    for _ in range(episodes):
++        state = initialize_game(env, args); R = 0.0
++        for _ in range(MAX_EP):
++            x = obs_table(state, args)
++            with torch.no_grad():
++                a = Categorical(logits=pi(norm(x).unsqueeze(0))).sample()
++            act = {'getout': action_map_getout, 'threefish': action_map_threefish, 'loot': action_map_loot}[m](int(a.item()), args)
++            reward, state, done = env_step(act, env, args)
++            R += float(np.asarray(reward).reshape(-1)[0])
++            if bool(np.asarray(done).reshape(-1)[0]): break
++        rets.append(R)
++    return rets
++
++
++if __name__ == '__main__':
++    p = argparse.ArgumentParser()
++    p.add_argument('mode'); p.add_argument('--m'); p.add_argument('--env'); p.add_argument('--seed', type=int, default=0)
++    p.add_argument('--net', default='sets'); p.add_argument('--lr', type=float, default=3e-4); p.add_argument('--eps', type=int, default=0)
++    p.add_argument('--ent', type=float, default=0.01); p.add_argument('--steps', type=int, default=800000)
++    p.add_argument('--log'); p.add_argument('--save'); p.add_argument('--model'); p.add_argument('--episodes', type=int, default=50)
++    p.add_argument('--out'); p.add_argument('--tag', default='')
++    p.add_argument('--inp', default='table'); p.add_argument('--havekey', type=int, default=0)
++    a = p.parse_args(); OPT['inp'] = a.inp; OPT['havekey'] = a.havekey
++    if a.mode == 'train':
++        train(dict(net=a.net, lr=a.lr, eps=a.eps, ent=a.ent), a.m, a.env, a.seed, a.steps, a.log, a.save)
++    else:
++        r = evaluate(a.model, a.m, a.env, a.episodes, a.seed)
++        with open(a.out, 'a') as f:
++            f.write(json.dumps(dict(tag=a.tag, env=a.env, model=a.model, n=len(r), mean=float(np.mean(r)), rets=r)) + '\n')
++        print('mean', np.mean(r))
++    os._exit(0)
+diff --git a/src/n4_eval.py b/src/n4_eval.py
+new file mode 100644
+index 0000000..0bf8ab1
+--- /dev/null
++++ b/src/n4_eval.py
+@@ -0,0 +1,39 @@
++# Zero-shot / final evaluation for the re-examination. Loads a saved policy and runs episodes without epsilon.
++import argparse, os, sys, json, random
++import numpy as np, torch
++from torch.optim import Adam
++from agents.logic_agent import LogicPPO
++from agents.neural_agent import NeuralPPO
++from config import *
++from environments.procgen.procgen import ProcgenGym3Env
++from utils import env_step, initialize_game, make_deterministic
++
++p = argparse.ArgumentParser()
++p.add_argument('--alg', required=True); p.add_argument('--m', required=True); p.add_argument('--env', required=True)
++p.add_argument('--rules', default=None); p.add_argument('--model', required=True); p.add_argument('--episodes', type=int, default=50)
++p.add_argument('--seed', type=int, default=1000); p.add_argument('--out', required=True); p.add_argument('--tag', default='')
++a = p.parse_args()
++args = argparse.Namespace(alg=a.alg, m=a.m, env=a.env, rules=a.rules, seed=a.seed, plot=False, recover=False)
++make_deterministic(a.seed)
++if a.m == 'getout':
++    from environments.getout.n4_wrapper import GetoutEnv
++    env = GetoutEnv(plus=(a.env == 'getoutplus'), generator_args={"spawn_all_entities": False}, seed=a.seed)
++else:
++    env = ProcgenGym3Env(num=1, env_name=a.env, render_mode=None, rand_seed=a.seed) if False else ProcgenGym3Env(num=1, env_name=a.env, render_mode=None)
++Agent = NeuralPPO if a.alg == 'ppo' else LogicPPO
++agent = Agent(lr_actor, lr_critic, Adam, gamma, K_epochs, eps_clip, args)
++sd = torch.load(a.model, map_location='cpu')
++agent.policy.load_state_dict(sd); agent.policy_old.load_state_dict(sd)
++rets = []
++for ep in range(a.episodes):
++    state = initialize_game(env, args); R = 0.0
++    for t in range(max_ep_len):
++        action = agent.select_action(state, epsilon=0.0)
++        reward, state, done = env_step(action, env, args)
++        R += float(reward)
++        if done: break
++    agent.buffer.clear(); rets.append(R)
++with open(a.out, 'a') as f:
++    f.write(json.dumps(dict(tag=a.tag, alg=a.alg, env=a.env, model=a.model, n=len(rets), mean=float(np.mean(rets)), rets=rets)) + '\n')
++print('mean', np.mean(rets), flush=True)
++os._exit(0)
+diff --git a/src/train.py b/src/train.py
+index cc5c6d9..2468fab 100644
+--- a/src/train.py
++++ b/src/train.py
+@@ -12,7 +12,7 @@ import numpy as np
+ # import wandb
+ # import environments.getout.env
+ 
+-sys.path.insert(0, '../')
++pass  # removed: shadowed nsfr
+ 
+ from ocatari.core import OCAtari
+ from rtpt import RTPT
+@@ -80,10 +80,13 @@ def main():
+         max_training_timesteps = 5000000
+     else:
+         max_training_timesteps = 800000
++    if os.environ.get('N4_STEPS'):
++        max_training_timesteps = int(os.environ['N4_STEPS'])
+     #####################################################
+ 
+     if args.m == "getout":
+-        env = gym.make(args.env, generator_args={"spawn_all_entities": False})
++        from environments.getout.n4_wrapper import GetoutEnv
++        env = GetoutEnv(plus=(args.env == 'getoutplus'), generator_args={"spawn_all_entities": False}, seed=args.seed)
+     elif args.m == "threefish" or args.m == 'loot':
+         env = ProcgenGym3Env(num=1, env_name=args.env, render_mode=None)
+     elif args.m == "atari":
+@@ -310,11 +313,20 @@ def main():
+                 break
+ 
+         print_running_reward += current_ep_reward
++        if os.environ.get('N4_LOG'):
++            with open(os.environ['N4_LOG'], 'a') as _f:
++                _f.write('%d %.4f\n' % (time_step, current_ep_reward))
+         print_running_episodes += 1
+         i_episode += 1
+         writer.add_scalar('Episode reward', current_ep_reward, i_episode)
+         writer.add_scalar('Epsilon', epsilon, i_episode)
+ 
++    if os.environ.get('N4_SAVE'):
++        import torch as _t
++        _t.save(agent.policy.state_dict(), os.environ['N4_SAVE'])
++        print('N4 saved', os.environ['N4_SAVE'], flush=True)
++    sys.stdout.flush()
++    os._exit(0)  # skip env.close(): procgen loot crashes on close
+     env.close()
+ 
+     # print total training time

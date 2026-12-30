@@ -1,0 +1,35 @@
+scripts/runc.sh getout getout sets 3e-4 1 1
+scripts/runc.sh getout getout sets 3e-4 1 2
+scripts/runc.sh getout getout sets 3e-4 1 3
+scripts/runc.sh getout getout sets 3e-4 1 4
+scripts/runc.sh getout getout sets 3e-4 1 5
+scripts/runc.sh threefish threefish mlp 3e-4 1 1
+scripts/runc.sh threefish threefish mlp 3e-4 1 2
+scripts/runc.sh threefish threefish mlp 3e-4 1 3
+scripts/runc.sh threefish threefish mlp 3e-4 1 4
+scripts/runc.sh threefish threefish mlp 3e-4 1 5
+scripts/runc.sh loot loot mlp 3e-4 0 1
+scripts/runc.sh loot loot mlp 3e-4 0 2
+scripts/runc.sh loot loot mlp 3e-4 0 3
+scripts/runc.sh loot loot mlp 3e-4 0 4
+scripts/runc.sh loot loot mlp 3e-4 0 5
+scripts/runa.sh getout sets 3e-4 1 1 neuralin --inp neural
+scripts/runa.sh threefish mlp 3e-4 1 1 neuralin --inp neural
+scripts/runa.sh loot mlp 3e-4 0 1 neuralin --inp neural
+scripts/runa.sh getout sets 3e-4 1 1 havekey --havekey 1
+scripts/runa.sh loot mlp 3e-4 0 1 havekey --havekey 1
+scripts/runa.sh getout sets 3e-4 1 2 neuralin --inp neural
+scripts/runa.sh threefish mlp 3e-4 1 2 neuralin --inp neural
+scripts/runa.sh loot mlp 3e-4 0 2 neuralin --inp neural
+scripts/runa.sh getout sets 3e-4 1 2 havekey --havekey 1
+scripts/runa.sh loot mlp 3e-4 0 2 havekey --havekey 1
+scripts/runa.sh getout sets 3e-4 1 3 neuralin --inp neural
+scripts/runa.sh threefish mlp 3e-4 1 3 neuralin --inp neural
+scripts/runa.sh loot mlp 3e-4 0 3 neuralin --inp neural
+scripts/runa.sh getout sets 3e-4 1 3 havekey --havekey 1
+scripts/runa.sh loot mlp 3e-4 0 3 havekey --havekey 1
+scripts/runa.sh getout mlp 3e-4 1 1 mlpnet
+scripts/runa.sh getout mlp 3e-4 1 2 mlpnet
+scripts/runa.sh getout mlp 3e-4 1 3 mlpnet
+scripts/runa.sh getout mlp 3e-4 1 4 mlpnet
+scripts/runa.sh getout mlp 3e-4 1 5 mlpnet

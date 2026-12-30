@@ -1,0 +1,8 @@
+ppo.py env=Kitchen mode=rnn frames=6e6
+ppo.py env=Kitchen mode=tdm frames=6e6
+ppo.py env=Kitchen mode=rnn rin=1 L=32 frames=6e6
+ppo.py env=Kitchen mode=rnn rin=1 L=32 advn=1 frames=6e6
+ppo.py env=Traffic mode=rnn frames=6e6
+ppo.py env=Traffic mode=tdm frames=6e6
+ppo.py env=Traffic mode=rnn rin=1 L=32 frames=6e6
+ppo.py env=Traffic mode=rnn rin=1 L=32 advn=1 ent=0.03 frames=6e6

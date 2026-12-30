@@ -1,0 +1,10 @@
+scripts/run1.sh logic getout getout getout_bs_rf1 1
+scripts/run1.sh logic getout getout getout_bs_rf1 2
+scripts/run1.sh logic getout getout getout_bs_rf1 3
+scripts/run1.sh logic getout getout getout_bs_rf1 4
+scripts/run1.sh logic getout getout getout_bs_rf1 5
+scripts/run1.sh logic threefish threefish threefish_bs_rf1 1
+scripts/run1.sh logic threefish threefish threefish_bs_rf1 2
+scripts/run1.sh logic threefish threefish threefish_bs_rf1 3
+scripts/run1.sh logic threefish threefish threefish_bs_rf1 4
+scripts/run1.sh logic threefish threefish threefish_bs_rf1 5

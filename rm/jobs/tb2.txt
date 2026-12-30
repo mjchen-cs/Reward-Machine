@@ -1,0 +1,12 @@
+env=TS21 mode=rnn shp=1 seed=5
+env=TS21 mode=rnn shp=1 seed=6
+env=TS21 mode=rnn shp=1 seed=7
+env=TS21 mode=rnn shp=1 seed=8
+env=TS21 mode=rnn shp=1 seed=9
+env=TS21 mode=rnn shp=1 seed=10
+env=TS21 mode=rnn shp=1 seed=11
+env=TS21 mode=rnn shp=1 seed=12
+env=TS21 mode=rnn seed=5
+env=TS21 mode=rnn seed=6
+env=TS21 mode=rnn seed=7
+env=TS21 mode=rnn seed=8

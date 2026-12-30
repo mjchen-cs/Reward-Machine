@@ -1,4 +1,4 @@
-# When Is Reward-Machine Structure Necessary? — code and raw results
+#  code and raw results
 
 Code, raw run logs and analysis scripts for the paper *When Is Reward-Machine Structure Necessary? Strong Simple Controls
 and Three Channels of Structural Value*. The raw logs behind the paper's result tables are in `results/`; the scripts in
